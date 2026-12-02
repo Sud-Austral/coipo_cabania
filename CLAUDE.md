@@ -2,7 +2,7 @@
 
 Maqueta solo-frontend (React 19 + Vite 8 + Tailwind 4, `frontend/`) del sistema de reservas de las
 casas de veraneo del Servicio de Bienestar CONAF. Desde el 02-12-2026 su frontend viene de
-`alvarozvprofile/coipo_sistema-de-reservas` (`fuente/frontend/`, commit `ec90cfe`). Las decisiones
+`alvarozvprofile/coipo_sistema-de-reservas` (`fuente/frontend/`, commit `c5141fa`). Las decisiones
 de diseño, con fecha y fuente, están en `docs/reservas/DECISIONES.md`; el aplicativo definitivo con
 backend es `coipo_reserva_bienestar`, y esta maqueta es su especificación.
 
@@ -19,7 +19,7 @@ backend es `coipo_reserva_bienestar`, y esta maqueta es su especificación.
 `docs/reservas/` (decisiones y plan); `docs/manual/` (fuente del manual).
 
 **Comandos** (siempre dentro de `frontend/`): `npm ci`, `npm run dev`, `npm run lint` (oxlint), `npm run build`,
-`npm test` (`node --test`), `npm run e2e` (Chrome instalado, fecha fija 25-11-2026), `npm run manual`
+`npm test` (`node --test`), `npm run e2e` (después de `npm run build`; Chrome instalado, fecha fija 25-11-2026), `npm run manual`
 (después de `npm run build`). No hay CI de QA.
 
 **Convenciones:** textos de interfaz y documentos en español. Datos de prueba sintéticos: RUT de prueba de Clave

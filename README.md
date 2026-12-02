@@ -1,4 +1,3 @@
-
 # coipo_cabania — Sistema de Reservas Bienestar CONAF
 
 Maqueta del sistema de reservas de las **casas de veraneo** del Servicio de Bienestar de CONAF:
@@ -14,7 +13,7 @@ navegador. Una franja permanente advierte que es una maqueta sin valor operativo
 
 Desde el 02-12-2026 el frontend es el de
 [alvarozvprofile/coipo_sistema-de-reservas](https://github.com/alvarozvprofile/coipo_sistema-de-reservas)
-(commit `ec90cfe`, carpeta `fuente/frontend/`): el diseño validado el 06-11-2026 más el rediseño
+(commit `c5141fa`, carpeta `fuente/frontend/`): el diseño validado el 06-11-2026 más el rediseño
 de la reserva asistida del 02-12-2026 (jubilados/as y funcionarios/as de otros servicios no
 ingresan; el encargado regional u Oficina Central reserva, postula y gestiona a su nombre). Las
 historias de los dos repositorios no se unieron: la versión anterior de esta maqueta (34
@@ -47,7 +46,8 @@ Variables de entorno (solo nombres, ver `.env.example`): `APP_NAME`, `APP_PORT` 
 > servidor: Pages gratuito exige que el repositorio sea **público**, y el pipeline institucional
 > exige que sea **privado** — su workflow reusable vive en un repositorio privado, que un repo
 > público no puede invocar. Para mostrar la maqueta fuera de la red interna, `npm run dev` en el
-> propio equipo.
+> propio equipo, o la copia pública de la misma maqueta en
+> https://alvarozvprofile.github.io/coipo_sistema-de-reservas/ (repositorio de origen).
 
 ## Desarrollo
 
@@ -69,7 +69,7 @@ terminan en `.invalid`.
 
 ```bash
 npm test             # reglas puras y servicio (node --test)
-npm run e2e          # recorridos con el Chrome instalado (playwright-core, canal chrome), fecha fija 25-11-2026
+npm run build && npm run e2e   # recorridos con el Chrome instalado (playwright-core, canal chrome), fecha fija 25-11-2026
 npm run manual       # capturas y PDF del manual (antes: npm run build)
 ```
 
