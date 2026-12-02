@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8" />
+<title>Manual de usuario · Casas de Veraneo</title>
+<!--
+  Fuente del manual de usuario. Se imprime a PDF con `npm run manual:pdf` (scripts/manual/imprimir.mjs),
+  que deja fuente/frontend/public/manual-usuario.pdf y la copia de la raíz del repositorio.
+  Las capturas las toma `npm run manual:capturas` con la fecha fija del 25-11-2026.
+  Al cambiar una pantalla: volver a capturar, revisar el texto de su sección y volver a imprimir.
+-->
+<style>
+  @page { size: A4; margin: 18mm 16mm 20mm; }
+  :root { --verde: #064928; --verde-claro: #e8f1eb; --tinta: #1d1c1a; --gris: #5d5a55; --borde: #d9d5cf; --aviso: #fff6e0; }
+  * { box-sizing: border-box; }
+  html { color-scheme: light; }
+  body { margin: 0; font: 10.5pt/1.5 "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--tinta); background: #fff; }
+  h1, h2, h3 { color: var(--verde); line-height: 1.2; }
+  h2 { font-size: 17pt; margin: 0 0 8pt; padding-bottom: 4pt; border-bottom: 2px solid var(--verde); break-before: page; }
+  h3 { font-size: 12.5pt; margin: 16pt 0 4pt; break-after: avoid; }
+  p, ul, ol { margin: 0 0 7pt; }
+  li { margin-bottom: 2pt; }
+  figure { margin: 8pt 0 12pt; break-inside: avoid; }
+  figure img { width: 80%; margin: 0 auto; border: 1px solid var(--borde); border-radius: 4pt; display: block; }
+  figure.media img { width: 72%; margin: 0 auto; }
+  figcaption { font-size: 9pt; color: var(--gris); margin: 3pt auto 0; width: 80%; }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 9.5pt; break-inside: avoid; }
+  th, td { border: 1px solid var(--borde); padding: 4pt 6pt; text-align: left; vertical-align: top; }
+  th { background: var(--verde-claro); }
+  .nota { background: var(--verde-claro); border-left: 3pt solid var(--verde); padding: 6pt 9pt; margin: 8pt 0; break-inside: avoid; }
+  .aviso { background: var(--aviso); border-left: 3pt solid #b7791f; padding: 6pt 9pt; margin: 8pt 0; break-inside: avoid; }
+  .boton { display: inline-block; padding: 0 5pt; border: 1px solid var(--borde); border-radius: 3pt; font-weight: 600; white-space: nowrap; }
+  .portada { height: 255mm; display: flex; flex-direction: column; }
+  .portada img { width: 100%; }
+  .portada .titulo { margin-top: 55mm; }
+  .portada h1 { font-size: 30pt; margin: 0 0 6pt; }
+  .portada .sub { font-size: 14pt; color: var(--gris); margin: 0; }
+  .portada .pie { margin-top: auto; font-size: 9.5pt; color: var(--gris); border-top: 1px solid var(--borde); padding-top: 8pt; }
+  .indice { break-before: page; }
+  .indice h2 { break-before: avoid; }
+  .indice ol { columns: 1; padding-left: 16pt; }
+  .indice ol ol { margin-top: 2pt; }
+  svg.flujo { width: 100%; height: auto; display: block; margin: 6pt 0 10pt; }
+  svg.flujo text { font: 9pt "Segoe UI", system-ui, sans-serif; fill: var(--tinta); }
+  svg.flujo .caja { fill: #fff; stroke: var(--verde); stroke-width: 1.4; }
+  svg.flujo .caja-v { fill: var(--verde-claro); stroke: var(--verde); stroke-width: 1.4; }
+  svg.flujo .flecha { stroke: var(--verde); stroke-width: 1.4; fill: none; marker-end: url(#punta); }
+  svg.flujo .t-b { font-weight: 700; }
+  .tarea td:first-child { width: 18%; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<section class="portada">
+  <img src="../../frontend/src/assets/banner-conaf-uia.jpg" alt="CONAF · Unidad de Información y Análisis" />
+  <div class="titulo">
+    <h1>Casas de Veraneo</h1>
+    <p class="sub">Manual de usuario del sistema de reservas<br />Servicio de Bienestar · CONAF</p>
+  </div>
+  <div class="pie">
+    Versión del 2 de diciembre de 2026, para la maqueta de validación
+    (<code>alvarozvprofile.github.io/coipo_sistema-de-reservas</code>). Elaborado por la Unidad de
+    Información y Análisis (UIA). Personas, RUT, reservas y fotografías son ficticios; las casas y tarifas
+    son las del llamado de verano 2027 (Memorándum N° 6188/2026). Norma de referencia: Reglamento General
+    de Uso de Casas de Veraneo o Descanso (propuesta de octubre de 2026); donde el llamado vigente dice
+    otra cosa (turnos, tarifas, desistimiento y cuotas de temporada alta), se sigue el llamado.
+  </div>
+</section>
+
+<section class="indice">
+  <h2>Contenido</h2>
+  <ol>
+    <li>Quién usa el sistema</li>
+    <li>Ingreso</li>
+    <li>Personal de CONAF: reservar una casa
+      <ol><li>Buscar una casa</li><li>Fechas</li><li>Quiénes van</li><li>Pago y confirmación</li><li>Comprobante y acta de entrega</li><li>Mis reservas y desistimiento</li></ol></li>
+    <li>Sorteo de temporada alta</li>
+    <li>Reserva asistida: jubilados/as y otros servicios públicos
+      <ol><li>Reservar a nombre de otra persona</li><li>Cómo le pidió la reserva: vía y respaldo</li><li>Comprobante e historial</li><li>Gestionar después: reenviar, desistir, acta firmada</li><li>Postular al sorteo por un jubilado/a</li><li>Ingresadas por mí</li></ol></li>
+    <li>Encargada regional</li>
+    <li>Oficina Central</li>
+    <li>Tareas de cada perfil</li>
+    <li>Reglas principales</li>
+    <li>Para probar la maqueta</li>
+  </ol>
+</section>
+
+<section>
+  <h2>1. Quién usa el sistema</h2>
+  <p>
+    El sistema sirve para reservar las 22 casas de veraneo del Servicio de Bienestar de CONAF, postular
+    al sorteo de temporada alta y administrar cobros, casas, tarifas e inventarios. Nadie elige su perfil:
+    lo determina el RUT, cruzado con las nóminas de CONAF y de Bienestar.
+  </p>
+  <table>
+    <tr><th style="width:20%">Perfil</th><th style="width:36%">Quién</th><th>Qué hace</th></tr>
+    <tr><td>Solicitante</td><td>Personal de CONAF: afiliados/as activos/as (también a plazo fijo) y trabajadores/as no afiliados</td><td>Busca casas, reserva, paga, descarga el acta de entrega, desiste y postula al sorteo</td></tr>
+    <tr><td>Encargada regional</td><td>Encargada de Bienestar de cada región</td><td>Sigue la ocupación de su región, mantiene el inventario y reserva, postula y gestiona a nombre de quien no ingresa al sistema</td></tr>
+    <tr><td>Oficina Central</td><td>Administración de Bienestar</td><td>Cobros, casas y tarifas, temporadas y sorteo, Dashboard nacional; también reserva y gestiona a nombre de otra persona</td></tr>
+    <tr><td>Mantenimiento UIA</td><td>Unidad de Información y Análisis</td><td>Administrará usuarios, nóminas y parámetros (en construcción)</td></tr>
+  </table>
+  <div class="nota">
+    <strong>Jubilados/as y funcionarios/as de otros servicios públicos no ingresan al sistema.</strong>
+    Piden su reserva o su postulación al encargado regional de Bienestar (por teléfono, correo o en
+    persona), y el encargado o la Oficina Central la registra a su nombre, con la vía por la que se la
+    pidieron y un respaldo de la solicitud. La persona recibe por correo los datos para transferir, el
+    comprobante y el acta de entrega. Ver el punto 5.
+  </div>
+</section>
+
+<section>
+  <h2>2. Ingreso</h2>
+  <p>Entran con su RUT el personal de CONAF y los encargados de Bienestar.</p>
+  <ol>
+    <li>Escriba su RUT y su nombre y apellidos, y pulse <span class="boton">Continuar</span>.</li>
+    <li>Escriba el código de 6 dígitos que llega al correo registrado en la nómina. Vence en 10 minutos y se puede pedir otro.</li>
+  </ol>
+  <figure><img src="capturas/01-ingreso.jpg" alt="Pantalla de ingreso" /><figcaption>Figura 1. Pantalla de ingreso. Desde el pie también se descarga este manual.</figcaption></figure>
+  <figure><img src="capturas/02-codigo.jpg" alt="Código enviado al correo" /><figcaption>Figura 2. El código enviado al correo. En la maqueta se muestra en pantalla, porque no se envían correos.</figcaption></figure>
+  <p>
+    Si el RUT no está en la nómina de personal, o el nombre no coincide, el mensaje es siempre el mismo,
+    para no revelar quién está registrado, y orienta a pedir la reserva al encargado regional. Es lo que ve
+    un jubilado/a o un funcionario/a de otro servicio que intente entrar.
+  </p>
+  <figure><img src="capturas/03-sin-ingreso.jpg" alt="RUT sin ingreso" /><figcaption>Figura 3. Un afiliado jubilado intenta ingresar: el sistema lo orienta a su encargado regional.</figcaption></figure>
+</section>
+
+<section>
+  <h2>3. Personal de CONAF: reservar una casa</h2>
+  <p>
+    Una reserva se hace en tres pasos y nadie la confirma a mano. Si las fechas siguen libres y se cumplen
+    las reglas, con descuento por planilla queda <strong>confirmada al instante</strong>; con transferencia
+    queda <strong>por confirmar</strong>, con las fechas apartadas, hasta que Oficina Central registra el pago.
+    Las fechas de temporada alta van por sorteo (punto 4).
+  </p>
+  <svg class="flujo" viewBox="0 0 700 110" role="img" aria-label="Flujo de una reserva">
+    <defs><marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#064928" /></marker></defs>
+    <rect class="caja" x="5" y="20" width="120" height="56" rx="8" /><text x="65" y="44" text-anchor="middle" class="t-b">Casa y fechas</text><text x="65" y="62" text-anchor="middle">en el calendario</text>
+    <rect class="caja" x="150" y="20" width="120" height="56" rx="8" /><text x="210" y="44" text-anchor="middle" class="t-b">Quiénes van</text><text x="210" y="62" text-anchor="middle">y contacto</text>
+    <rect class="caja" x="295" y="20" width="120" height="56" rx="8" /><text x="355" y="44" text-anchor="middle" class="t-b">Pago</text><text x="355" y="62" text-anchor="middle">planilla o transferencia</text>
+    <rect class="caja" x="440" y="20" width="120" height="56" rx="8" /><text x="500" y="44" text-anchor="middle" class="t-b">Acepta el</text><text x="500" y="62" text-anchor="middle">reglamento</text>
+    <rect class="caja-v" x="585" y="20" width="110" height="56" rx="8" /><text x="640" y="44" text-anchor="middle" class="t-b">Confirmada</text><text x="640" y="62" text-anchor="middle">o por confirmar</text>
+    <path class="flecha" d="M125,48 H148" /><path class="flecha" d="M270,48 H293" /><path class="flecha" d="M415,48 H438" /><path class="flecha" d="M560,48 H583" />
+    <text x="350" y="100" text-anchor="middle">Hasta 90 días antes · una reserva por mes calendario · un día de aseo entre reservas</text>
+  </svg>
+
+  <h3>3.1 Buscar una casa</h3>
+  <p>
+    El buscador muestra las casas con su región, capacidad y tarifa por noche. La tarifa es por familia y
+    depende del grado: un valor para los grados 04 a 14 y otro, menor, para los grados 15 a 19; cada persona
+    ve el que le corresponde. Se filtra por región; las fechas y las personas se indican en la casa elegida.
+  </p>
+  <figure><img src="capturas/10-buscar.jpg" alt="Buscar una casa" /><figcaption>Figura 4. Buscar una casa.</figcaption></figure>
+
+  <h3>3.2 Fechas</h3>
+  <p>
+    La ficha de la casa tiene fotos, descripción, equipamiento y un calendario de dos meses. Marque el día de
+    llegada y luego el de salida; el total se calcula al instante. Pulse <span class="boton">Reservar estas fechas</span>.
+    El calendario no deja elegir noches ocupadas, el día de aseo entre reservas, fechas a más de 90 días,
+    noches de temporada alta (van por sorteo, Art. 6) ni un segundo mes con reserva (Art. 7).
+  </p>
+  <figure><img src="capturas/11-casa.jpg" alt="Ficha de la casa" /><figcaption>Figura 5. Ficha de la casa con las fechas elegidas.</figcaption></figure>
+
+  <h3>3.3 Quiénes van</h3>
+  <p>
+    Quien reserva aparece como responsable, con «Yo también viajo» marcado. Las demás personas se agregan
+    con <span class="boton">Agregar persona</span>: nombre, edad y relación. Se cuentan niños y niñas y no se
+    puede superar la capacidad (Art. 14). Si quien reserva no viaja, sigue siendo responsable y elige a una
+    persona mayor de edad a cargo. Los perros de asistencia se declaran con su credencial y certificado
+    sanitario (Art. 15); las mascotas no ingresan.
+  </p>
+  <figure><img src="capturas/12-quienes.jpg" alt="Quiénes van" /><figcaption>Figura 6. Quiénes van y contacto.</figcaption></figure>
+
+  <h3>3.4 Pago y confirmación</h3>
+  <table>
+    <tr><th style="width:42%">Calidad</th><th>Forma de pago</th></tr>
+    <tr><td>Personal de CONAF (afiliado o no afiliado)</td><td>Descuento por planilla en 1 a 3 cuotas, con autorización</td></tr>
+    <tr><td>Contrato a plazo fijo</td><td>Planilla o transferencia, a elección</td></tr>
+    <tr><td>Afiliado/a jubilado/a (reserva asistida)</td><td>Transferencia antes de llegar</td></tr>
+    <tr><td>Funcionario/a de otro servicio público (reserva asistida)</td><td>Transferencia antes de llegar, con tarifa diferenciada</td></tr>
+  </table>
+  <p>
+    Al elegir transferencia se abre un cuadro con la cuenta de destino (Corporación Nacional Forestal, RUT
+    61.313.000-4, Banco de Chile, cuenta corriente N° 500-04), el monto y la glosa con el código de la reserva.
+    Para terminar, acepte el reglamento y pulse <span class="boton">Confirmar reserva</span>. Si otra persona tomó
+    esas fechas mientras tanto, el sistema lo avisa y pide elegir otras.
+  </p>
+  <figure><img src="capturas/13-pago.jpg" alt="Pago y confirmación" /><figcaption>Figura 7. Pago y confirmación (contrato a plazo fijo: elige planilla o transferencia).</figcaption></figure>
+
+  <h3>3.5 Comprobante y acta de entrega</h3>
+  <p>
+    La reserva recibe un código R-AAAA-NNNN. Al quedar confirmada llegan al correo el comprobante y el acta de
+    entrega con el inventario de la casa. Al llegar hay 12 horas para informar diferencias (Art. 13); el
+    ingreso es desde las 15:00 y la salida hasta las 12:00 (Art. 12). Al salir, el acta firmada se envía por
+    correo a la encargada regional.
+  </p>
+  <figure><img src="capturas/14-comprobante.jpg" alt="Comprobante" /><figcaption>Figura 8. Comprobante de una reserva confirmada.</figcaption></figure>
+
+  <h3>3.6 Mis reservas y desistimiento</h3>
+  <p>
+    «Mis reservas» agrupa las reservas en curso, próximas y anteriores, y el estado de la postulación al
+    sorteo. Antes de confirmar un desistimiento el sistema indica plazo y costo: sin costo hasta 10 días
+    hábiles antes de la llegada; después, o si no se presenta, se paga la estadía completa, salvo fuerza mayor
+    acreditada.
+  </p>
+  <figure><img src="capturas/15-mis-reservas.jpg" alt="Mis reservas" /><figcaption>Figura 9. Mis reservas.</figcaption></figure>
+</section>
+
+<section>
+  <h2>4. Sorteo de temporada alta</h2>
+  <p>
+    Las temporadas altas (verano e invierno) se asignan por sorteo entre quienes postulan, en turnos fijos de
+    6 noches. Oficina Central define cada temporada y habilita su postulación. Verano 2027 tiene un calendario
+    general (11 turnos, con 2 noches libres entre turnos) y otro para las cabañas 02 y 10 de P.N. Puyehue
+    (13 turnos, de sábado a viernes). Si se adjudica y paga por planilla, se descuenta en 6 cuotas desde marzo.
+  </p>
+  <ul>
+    <li><strong>Postular.</strong> En «Temporadas», elija casa y turno, cuántas personas van y la forma de pago, acepte el reglamento y pulse <span class="boton">Enviar postulación</span>. Una casa y un turno por persona; se puede retirar y volver a postular mientras siga abierta.</li>
+    <li><strong>Prioridad.</strong> Quien no tuvo casa en la temporada alta anterior (Art. 6 a). Quien desistió tarde o no se presentó en la anterior no puede postular (Art. 10 d).</li>
+    <li><strong>Jubilados/as.</strong> Postulan a través del encargado regional, que lo hace a su nombre (punto 5.5).</li>
+    <li><strong>Otros servicios públicos.</strong> No postulan: después del sorteo pueden tomar turnos vacantes (Art. 9), por medio del encargado.</li>
+    <li><strong>Sorteo.</strong> Al cierre, Oficina Central pulsa <span class="boton">Realizar sorteo</span>. En cada turno se ordena al azar, primero quienes tienen prioridad; la primera persona se adjudica y el resto queda en lista de espera. La semilla queda registrada para reproducirlo.</li>
+    <li><strong>Lista de espera.</strong> Si un adjudicado desiste, el turno se ofrece a la siguiente persona, que tiene 48 horas para aceptarlo. Los turnos sin postulantes quedan abiertos a reserva directa.</li>
+  </ul>
+  <figure><img src="capturas/16-sorteo.jpg" alt="Postular al sorteo" /><figcaption>Figura 10. Postulación al sorteo de temporada alta.</figcaption></figure>
+</section>
+
+<section>
+  <h2>5. Reserva asistida: jubilados/as y otros servicios públicos</h2>
+  <p>
+    Los afiliados/as jubilados/as y los funcionarios/as de otros servicios públicos no ingresan al sistema.
+    Piden su reserva al encargado regional de Bienestar, por teléfono, correo o en persona, y la encargada
+    regional o la Oficina Central la registra a su nombre. Lo mismo vale para el personal de CONAF que pida
+    ayuda.
+  </p>
+  <svg class="flujo" viewBox="0 0 700 110" role="img" aria-label="Flujo de la reserva asistida">
+    <rect class="caja" x="5" y="20" width="120" height="56" rx="8" /><text x="65" y="44" text-anchor="middle" class="t-b">La persona pide</text><text x="65" y="62" text-anchor="middle">teléfono, correo…</text>
+    <rect class="caja" x="150" y="20" width="120" height="56" rx="8" /><text x="210" y="44" text-anchor="middle" class="t-b">Encargado busca</text><text x="210" y="62" text-anchor="middle">RUT o datos</text>
+    <rect class="caja" x="295" y="20" width="120" height="56" rx="8" /><text x="355" y="44" text-anchor="middle" class="t-b">Reserva</text><text x="355" y="62" text-anchor="middle">mismas reglas</text>
+    <rect class="caja" x="440" y="20" width="120" height="56" rx="8" /><text x="500" y="44" text-anchor="middle" class="t-b">Vía y respaldo</text><text x="500" y="62" text-anchor="middle">y declaración</text>
+    <rect class="caja-v" x="585" y="20" width="110" height="56" rx="8" /><text x="640" y="44" text-anchor="middle" class="t-b">Por confirmar</text><text x="640" y="62" text-anchor="middle">hasta el pago</text>
+    <path class="flecha" d="M125,48 H148" /><path class="flecha" d="M270,48 H293" /><path class="flecha" d="M415,48 H438" /><path class="flecha" d="M560,48 H583" />
+    <text x="350" y="100" text-anchor="middle">La persona recibe por correo los datos para transferir; al registrarse el pago, el comprobante y el acta.</text>
+  </svg>
+
+  <h3>5.1 Reservar a nombre de otra persona</h3>
+  <p>Desde el Inicio, con <span class="boton">Reservar para otra persona</span>:</p>
+  <ol>
+    <li><strong>Persona.</strong> Si es de CONAF, activa o jubilada, se busca por RUT en la nómina. Si es de otro servicio público, se ingresan nombre, RUT, servicio, región, correo y teléfono.</li>
+    <li><strong>Casa.</strong> Se elige región y casa y se pulsa <span class="boton">Ver calendario y reservar</span>. Se puede reservar en cualquier casa del país.</li>
+    <li><strong>Reserva.</strong> Es el mismo flujo del punto 3, con las reglas de esa persona: anticipación (15 días para otros servicios, Art. 9), una reserva por mes y forma de pago.</li>
+  </ol>
+  <figure><img src="capturas/30-asistida-persona.jpg" alt="Persona encontrada en la nómina" /><figcaption>Figura 11. Reservar para otra persona: el afiliado jubilado encontrado en la nómina y la casa elegida.</figcaption></figure>
+
+  <h3>5.2 Cómo le pidió la reserva: vía y respaldo</h3>
+  <p>En el último paso, antes de confirmar, quien registra deja constancia de la solicitud:</p>
+  <ul>
+    <li><strong>Vía</strong> (en toda reserva asistida): por teléfono, por correo, en persona u otra; si es «Otra», se describe.</li>
+    <li><strong>Respaldo</strong> (solo jubilados/as y otros servicios, que no aceptan el reglamento con un enlace): tipo (correo de la persona o formulario de solicitud firmado) y una referencia que permita encontrarlo, por ejemplo «correo del 28-11, asunto Reserva Pucón». Se puede adjuntar el archivo; hoy es opcional.</li>
+    <li><strong>Declaración.</strong> Quien registra declara que la persona le pidió la reserva y que le informó las condiciones de uso y el plazo para desistir.</li>
+  </ul>
+  <figure class="media"><img src="capturas/31-asistida-formalizacion.jpg" alt="Vía y respaldo" /><figcaption>Figura 12. «Cómo le pidió la reserva»: vía y respaldo de un afiliado jubilado.</figcaption></figure>
+  <div class="nota">
+    El personal de CONAF registrado por un encargado recibe además un enlace para aceptar el reglamento y,
+    si paga por planilla, autorizar el descuento. Jubilados/as y otros servicios no reciben ese enlace: el
+    respaldo hace sus veces.
+  </div>
+
+  <h3>5.3 Comprobante e historial</h3>
+  <p>
+    La reserva queda a nombre de la persona y registra quién la ingresó, cuándo y por qué vía. Quien la
+    gestiona ve además el respaldo y el historial: ingreso, envíos, reenvíos, desistimiento y acta firmada.
+  </p>
+  <figure><img src="capturas/32-asistida-comprobante.jpg" alt="Comprobante de la reserva asistida" /><figcaption>Figura 13. Comprobante de una reserva asistida, con el historial y las acciones de gestión.</figcaption></figure>
+
+  <h3>5.4 Gestionar después: reenviar, desistir, acta firmada</h3>
+  <p>
+    En la reserva, la sección «Gestionar a nombre de la persona» ofrece lo que corresponde según su estado.
+    La encargada regional gestiona las reservas de casas de su región y las que ella ingresó; Oficina Central,
+    todas.
+  </p>
+  <ul>
+    <li><span class="boton">Reenviar</span> el comprobante, el acta de entrega o los datos para transferir al correo de contacto de la reserva.</li>
+    <li><span class="boton">Desistir a su nombre</span>: el sistema muestra el plazo y el costo, pide la vía por la que la persona pidió desistir y deja la reserva desistida, con aviso por correo.</li>
+    <li><span class="boton">Registrar acta firmada</span>: cuando la persona envía el acta firmada al salir, la encargada de la región de la casa u Oficina Central registra la fecha de recepción.</li>
+  </ul>
+  <figure class="media"><img src="capturas/33-desistir.jpg" alt="Desistir a nombre de la persona" /><figcaption>Figura 14. Historial y desistimiento a nombre de la persona, dentro del plazo sin costo.</figcaption></figure>
+
+  <h3>5.5 Postular al sorteo por un jubilado/a</h3>
+  <p>
+    Con <span class="boton">Postular al sorteo por un jubilado/a</span>, en el Inicio, se busca a la persona por
+    RUT. Si ya tiene postulación, se ve quién la ingresó y se puede <strong>retirar a su nombre</strong>
+    (pide la vía). Si no, aparece el formulario de postulación con la misma vía, respaldo y declaración del
+    punto 5.2. Si después del sorteo se le ofrece un cupo de la lista de espera, se registra su respuesta
+    (acepta o rechaza) dentro de las 48 horas, también con la vía. Esta opción es solo para jubilados/as: el
+    personal de CONAF postula por su cuenta.
+  </p>
+  <figure><img src="capturas/34-postular-jubilado.jpg" alt="Postular por un jubilado" /><figcaption>Figura 15. Postulación vigente de un afiliado jubilado, ingresada por un encargado.</figcaption></figure>
+
+  <h3>5.6 Ingresadas por mí</h3>
+  <p>
+    La pestaña «Ingresadas por mí» lista las reservas y postulaciones que cada encargado registró, en cualquier
+    región, con filtros por estado, cómo se pidió y cuándo se ingresó. Desde ahí se abre cada reserva para
+    gestionarla.
+  </p>
+  <figure><img src="capturas/35-ingresadas.jpg" alt="Ingresadas por mí" /><figcaption>Figura 16. Ingresadas por mí.</figcaption></figure>
+</section>
+
+<section>
+  <h2>6. Encargada regional</h2>
+  <p>
+    La encargada ve las casas de su región y no confirma reservas: se confirman solas, o cuando Oficina Central
+    registra el pago de una transferencia. Sigue la ocupación, mantiene el inventario y atiende a quien no
+    ingresa al sistema (punto 5). Tiene cuatro pestañas: Inicio, Reservas, Inventario e Ingresadas por mí.
+  </p>
+  <h3>6.1 Inicio</h3>
+  <ul>
+    <li>Accesos a <strong>Reservar para otra persona</strong> y <strong>Postular al sorteo por un jubilado/a</strong>.</li>
+    <li>Llegadas y salidas de hoy y mañana, con el teléfono de contacto.</li>
+    <li>Ocupación de las próximas 4 semanas por casa, y reservas nuevas de los últimos 7 días.</li>
+  </ul>
+  <figure><img src="capturas/20-encargada-inicio.jpg" alt="Inicio de la encargada" /><figcaption>Figura 17. Inicio de la encargada regional.</figcaption></figure>
+  <h3>6.2 Reservas</h3>
+  <p>
+    Todas las reservas de la región, con filtros por estado y casa y búsqueda por nombre, RUT o código. El
+    detalle muestra fechas, monto, pago, personas, contacto e historial; descarga el acta de entrega y, si
+    corresponde, ofrece las acciones del punto 5.4.
+  </p>
+  <figure><img src="capturas/21-encargada-reservas.jpg" alt="Reservas de la región" /><figcaption>Figura 18. Reservas de la región.</figcaption></figure>
+  <figure><img src="capturas/22-detalle-reserva.jpg" alt="Detalle de una reserva" /><figcaption>Figura 19. Detalle de una reserva.</figcaption></figure>
+  <h3>6.3 Inventario</h3>
+  <p>
+    Cada casa tiene su inventario (Art. 2 e y 13, Anexo B): mobiliario, equipamiento, menaje y ropa de cama,
+    con cantidad, estado y observación, más llaves, gas, extintor e indicaciones. Al pulsar
+    <span class="boton">Guardar y enviar</span> se crea una versión nueva y se envía un acta actualizada a cada
+    reserva confirmada de esa casa que aún no comienza.
+  </p>
+  <figure><img src="capturas/23-inventario.jpg" alt="Inventario" /><figcaption>Figura 20. Inventario de las casas de la región.</figcaption></figure>
+</section>
+
+<section>
+  <h2>7. Oficina Central</h2>
+  <p>
+    Ve todo el país y concentra la gestión administrativa. Tiene seis pestañas: Inicio, Cobros, Casas y
+    tarifas, Temporadas, Dashboard e Ingresadas por mí. También reserva, postula y gestiona a nombre de otra
+    persona, igual que la encargada (punto 5).
+  </p>
+  <h3>7.1 Inicio nacional</h3>
+  <p>
+    Lo que requiere atención (transferencias sin registrar con llegada próxima, extintores por vencer, casas sin
+    inventario, devoluciones pendientes) y un resumen por región de los próximos 30 días.
+  </p>
+  <figure><img src="capturas/40-central-inicio.jpg" alt="Inicio nacional" /><figcaption>Figura 21. Inicio de Oficina Central.</figcaption></figure>
+  <h3>7.2 Cobros</h3>
+  <ul>
+    <li><strong>Nómina de descuentos</strong> por mes, descargable en CSV para Remuneraciones.</li>
+    <li><strong>Pagos por registrar</strong>: transferencias de reservas por confirmar. Al registrar el número de operación, la reserva queda confirmada y se envían comprobante y acta. Si alguien no paga antes de llegar, el sistema alerta; no anula.</li>
+    <li><strong>Devoluciones</strong> de reservas pagadas que Bienestar anuló (Art. 11).</li>
+  </ul>
+  <figure><img src="capturas/41-cobros.jpg" alt="Cobros" /><figcaption>Figura 22. Cobros.</figcaption></figure>
+  <h3>7.3 Casas y tarifas</h3>
+  <p>
+    Casas en servicio o retiradas, tarifas por noche para grados 04 a 14 y 15 a 19 (en pantalla o con una
+    planilla Excel o CSV que se revisa antes de aplicar) y bloqueos de fechas por mantención, que anulan con
+    aviso y devolución las reservas afectadas.
+  </p>
+  <figure><img src="capturas/42-casas.jpg" alt="Casas y tarifas" /><figcaption>Figura 23. Casas y tarifas.</figcaption></figure>
+  <h3>7.4 Temporadas y sorteo</h3>
+  <p>
+    Crea y edita las temporadas altas con sus calendarios de turnos, habilita la postulación, realiza el sorteo
+    y muestra adjudicados, lista de espera y vacantes. En la lista de espera, para un jubilado/a con un cupo
+    ofrecido aparece <span class="boton">Registrar su respuesta</span>, que lleva al punto 5.5.
+  </p>
+  <figure><img src="capturas/43-temporadas.jpg" alt="Temporadas" /><figcaption>Figura 24. Temporadas altas y sorteo en curso.</figcaption></figure>
+  <h3>7.5 Dashboard</h3>
+  <p>
+    Indicadores del período y la región: reservas, noches, ocupación, ingresos, desistimientos y anulaciones,
+    con gráficos y una tabla descargable. El panel <strong>Reservas asistidas</strong> muestra cuántas reservas
+    del período ingresó un encargado, su proporción, y cuántas por calidad de la persona, por encargado y por
+    vía. Con filtro de región, cuenta por la región de la casa.
+  </p>
+  <figure><img src="capturas/45-dashboard.jpg" alt="Dashboard" /><figcaption>Figura 25. Dashboard nacional.</figcaption></figure>
+  <figure class="media"><img src="capturas/44-dashboard-asistidas.jpg" alt="Panel de reservas asistidas" /><figcaption>Figura 26. Panel «Reservas asistidas» del Dashboard.</figcaption></figure>
+</section>
+
+<section>
+  <h2>8. Tareas de cada perfil</h2>
+  <table class="tarea">
+    <tr><th>Momento</th><th>Personal de CONAF</th><th>Encargada regional</th><th>Oficina Central</th></tr>
+    <tr><td>Al reservar</td><td>Reserva y paga por su cuenta</td><td colspan="2">Reservan y postulan a nombre de jubilados/as, otros servicios y de quien pida ayuda, con vía y respaldo</td></tr>
+    <tr><td>Antes de llegar</td><td>Recibe comprobante y acta; puede desistir</td><td>Reenvía documentos o desiste a nombre de la persona</td><td>Registra las transferencias, que confirman la reserva</td></tr>
+    <tr><td>Durante la estadía</td><td>Revisa el inventario: 12 horas para avisar</td><td>Sigue llegadas, salidas y ocupación</td><td>Bloquea una casa si hace falta</td></tr>
+    <tr><td>Después de salir</td><td>Envía el acta firmada a la encargada</td><td>Registra el acta firmada recibida</td><td>Registra actas firmadas y envía la nómina de descuentos a Remuneraciones</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>9. Reglas principales</h2>
+  <table>
+    <tr><th style="width:20%">Tema</th><th>Regla</th><th style="width:26%">Fuente</th></tr>
+    <tr><td>Confirmación</td><td>Automática si las fechas están libres y se cumplen las reglas; con transferencia, por confirmar hasta registrar el pago</td><td>Decisión de Bienestar y UIA</td></tr>
+    <tr><td>Quién ingresa</td><td>Solo el personal de CONAF y los encargados; jubilados/as y otros servicios piden su reserva al encargado</td><td>Decisión del 02-12-2026</td></tr>
+    <tr><td>Reserva asistida</td><td>Vía siempre; respaldo (correo o formulario firmado, con referencia) para jubilados/as y otros servicios; adjunto opcional</td><td>Decisión del 02-12-2026</td></tr>
+    <tr><td>Anticipación</td><td>Hasta 90 días; 15 días para otros servicios, también en las vacantes del sorteo</td><td>Art. 9</td></tr>
+    <tr><td>Reservas por mes</td><td>Una por mes calendario</td><td>Art. 7</td></tr>
+    <tr><td>Temporada alta</td><td>Solo por sorteo, en turnos de 6 noches; las vacantes se reservan directo</td><td>Art. 6 y Memo 6188/2026</td></tr>
+    <tr><td>Desistimiento</td><td>Sin costo hasta 10 días hábiles antes de la llegada; después, la estadía completa</td><td>Memo 6188/2026 (el reglamento propuesto dice 7 días, Art. 10)</td></tr>
+    <tr><td>Horarios</td><td>Ingreso desde las 15:00; salida hasta las 12:00</td><td>Art. 12</td></tr>
+    <tr><td>Inventario</td><td>12 horas desde la llegada para informar diferencias</td><td>Art. 13</td></tr>
+    <tr><td>Capacidad y mascotas</td><td>No se supera la capacidad; solo perros de asistencia acreditados</td><td>Art. 14 y 15</td></tr>
+    <tr><td>Pago</td><td>Planilla para CONAF; plazo fijo elige; transferencia para jubilados/as y otros servicios</td><td>Art. 21</td></tr>
+    <tr><td>Retiro anticipado</td><td>Aviso con 2 días; sin aviso se cobra el período completo</td><td>Art. 10 e)</td></tr>
+  </table>
+  <div class="aviso">
+    Pendiente de validar con Bienestar: qué tramo de tarifa pagan jubilados/as y otros servicios, cómo se
+    cuentan los feriados en los días hábiles, qué respaldo se acepta y si el adjunto es obligatorio, y cuál
+    regla rige donde el llamado y el reglamento propuesto difieren.
+  </div>
+</section>
+
+<section>
+  <h2>10. Para probar la maqueta</h2>
+  <div class="aviso">
+    La maqueta es una demostración, no el sistema en operación. Lo que se haga queda solo en el navegador de
+    quien la usa; <strong>Reiniciar datos de prueba</strong>, al pie de página, vuelve todo al estado inicial.
+  </div>
+  <p>
+    Una franja amarilla, debajo del encabezado de cada pantalla, recuerda que es una maqueta de
+    demostración: nada de lo que se haga en ella constituye una reserva ni tiene valor operativo. También
+    sale al imprimir, para que un comprobante de prueba no se confunda con uno válido.
+  </p>
+  <p>
+    En la pantalla de ingreso, el recuadro «Maqueta · probar como» entra directo con una persona ficticia de
+    cada perfil: Afiliada, Afiliada a plazo fijo, No afiliado, Encargada regional, Oficina Central y
+    Mantenimiento UIA. También se puede ingresar con RUT y nombre; el código se muestra en pantalla.
+  </p>
+  <table>
+    <tr><th style="width:22%">RUT</th><th>Persona</th></tr>
+    <tr><td>11.111.111-1</td><td>María Fuentes Rojas, afiliada</td></tr>
+    <tr><td>22.222.222-2</td><td>Paula Ortiz Cárcamo, afiliada a plazo fijo</td></tr>
+    <tr><td>33.333.333-3</td><td>Hernán Soto Valenzuela, afiliado jubilado (no ingresa: se usa en la reserva asistida)</td></tr>
+    <tr><td>55.555.555-5</td><td>Carolina Núñez Vidal, encargada regional de Valparaíso</td></tr>
+    <tr><td>66.666.666-6</td><td>Patricia Herrera Muñoz, Oficina Central</td></tr>
+  </table>
+  <p>
+    Son RUT de prueba de Clave Única: ninguna persona real tiene un RUT de esa forma. Los correos de las
+    personas ficticias terminan en <code>.invalid</code>. En «Reservar para otra persona», el botón «Maqueta:
+    completar con datos de prueba» carga un funcionario/a ficticio de otro servicio público.
+  </p>
+  <figure class="media"><img src="capturas/50-celular-asistida.jpg" alt="Vista de celular" style="width:34%" /><figcaption>Figura 27. La reserva asistida en un celular de 390 px.</figcaption></figure>
+</section>
+
+</body>
+</html>
